@@ -1,0 +1,51 @@
+{
+    "analysis": {
+        "tools": []
+    },
+    "formatVersion": 15,
+    "graph": {
+        "connections": [
+            {
+                "fromNode": "recording",
+                "fromPort": "recording",
+                "id": "recording-to-receiver",
+                "toNode": "receiver",
+                "toPort": "recording"
+            }
+        ],
+        "nodes": [
+            {
+                "id": "recording",
+                "moduleType": "gnss_recording_source",
+                "moduleVersion": 1,
+                "number": 1,
+                "parameters": {
+                    "sample_path": "cns-sample:recorded-gnss"
+                },
+                "x": 80,
+                "y": 160
+            },
+            {
+                "id": "receiver",
+                "moduleType": "gnss_receiver",
+                "moduleVersion": 1,
+                "number": 1,
+                "parameters": {
+                    "doppler_max": 10000,
+                    "doppler_step": 250,
+                    "pll_bw_hz": 40
+                },
+                "x": 410,
+                "y": 120
+            }
+        ]
+    },
+    "lastRun": null,
+    "projectId": "ba52e11d-59bc-4a79-a083-ea53f53f37df",
+    "simulationSpeed": 1,
+    "spectrum": {
+        "fft_length": 1024,
+        "overlap_percent": 0,
+        "window": "hann_periodic"
+    }
+}

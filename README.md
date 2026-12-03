@@ -2,7 +2,7 @@
 
 [打开教学站](https://oran9eli.github.io/cns_master_docs/)
 
-当前已发布版本为 **v0.5.0-beta**。从[版本导读](https://oran9eli.github.io/cns_master_docs/v0.5.0-beta/)可以打开录制信号定位教程、导航实验环境安装说明和 GNSS 模块手册。站点提供基础实验教程和可下载工程，阅读无需登录。
+当前正式版为 **CNS Master 1.0.0**。从[学习路径](https://oran9eli.github.io/cns_master_docs/v1.0.0/learn/)可以打开 12 门基础课、录制信号定位和 5 门进阶课。39 个模块的参数与接线说明集中在[模块手册](https://oran9eli.github.io/cns_master_docs/v1.0.0/#模块目录)。课程和工程可免登录阅读、下载。
 
 安装包由产品交付渠道单独提供，对应版本源码和构建说明向软件接收者提供。本仓库承载生成后的公开文档与示例；产品开发仓库独立管理。
 

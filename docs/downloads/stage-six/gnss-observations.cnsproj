@@ -1,0 +1,108 @@
+{
+    "analysis": {
+        "tools": [
+            {
+                "captures": [
+                    {
+                        "colorIndex": 0,
+                        "variableId": "project/7a5cd0ca-2328-4c84-a5c1-a4054a7079cc/node/receiver/observations/G01/S1C"
+                    },
+                    {
+                        "colorIndex": 1,
+                        "variableId": "project/7a5cd0ca-2328-4c84-a5c1-a4054a7079cc/node/receiver/observations/G20/S1C"
+                    },
+                    {
+                        "colorIndex": 2,
+                        "variableId": "project/7a5cd0ca-2328-4c84-a5c1-a4054a7079cc/node/receiver/observations/G01/D1C"
+                    },
+                    {
+                        "colorIndex": 3,
+                        "variableId": "project/7a5cd0ca-2328-4c84-a5c1-a4054a7079cc/node/receiver/observations/G20/D1C"
+                    }
+                ],
+                "kind": "observer",
+                "maxPoints": 2048,
+                "mode": "overlay",
+                "number": 1,
+                "persistentId": "fdde3824-28cd-4937-88ef-c1eee7e64012",
+                "refreshHz": 10,
+                "visible": false,
+                "windowLayout": {
+                    "height": 600,
+                    "tab": 0,
+                    "width": 840,
+                    "x": 80,
+                    "y": 80
+                }
+            },
+            {
+                "captures": [
+                    {
+                        "colorIndex": 0,
+                        "variableId": "project/7a5cd0ca-2328-4c84-a5c1-a4054a7079cc/node/receiver/observations/G01/C1C"
+                    }
+                ],
+                "kind": "observer",
+                "maxPoints": 2048,
+                "mode": "overlay",
+                "number": 2,
+                "persistentId": "aaa7d366-37aa-49d8-a99e-0acbdca3e4a2",
+                "refreshHz": 10,
+                "visible": false,
+                "windowLayout": {
+                    "height": 600,
+                    "tab": 0,
+                    "width": 840,
+                    "x": 120,
+                    "y": 120
+                }
+            }
+        ]
+    },
+    "formatVersion": 16,
+    "graph": {
+        "connections": [
+            {
+                "fromNode": "recording",
+                "fromPort": "recording",
+                "id": "recording-to-receiver",
+                "toNode": "receiver",
+                "toPort": "recording"
+            }
+        ],
+        "nodes": [
+            {
+                "id": "recording",
+                "moduleType": "gnss_recording_source",
+                "moduleVersion": 1,
+                "number": 1,
+                "parameters": {
+                    "sample_path": "cns-sample:recorded-gnss"
+                },
+                "x": 80,
+                "y": 160
+            },
+            {
+                "id": "receiver",
+                "moduleType": "gnss_receiver",
+                "moduleVersion": 1,
+                "number": 1,
+                "parameters": {
+                    "doppler_max": 10000,
+                    "doppler_step": 250,
+                    "pll_bw_hz": 40
+                },
+                "x": 410,
+                "y": 120
+            }
+        ]
+    },
+    "lastRun": null,
+    "projectId": "7a5cd0ca-2328-4c84-a5c1-a4054a7079cc",
+    "simulationSpeed": 1,
+    "spectrum": {
+        "fft_length": 1024,
+        "overlap_percent": 0,
+        "window": "hann_periodic"
+    }
+}
