@@ -2,7 +2,7 @@
 
 [打开教学站](https://oran9eli.github.io/cns_master_docs/)
 
-当前正式版为 **CNS Master 1.0.0**。从[学习路径](https://oran9eli.github.io/cns_master_docs/v1.0.0/learn/)可以打开 12 门基础课、录制信号定位和 5 门进阶课。39 个模块的参数与接线说明集中在[模块手册](https://oran9eli.github.io/cns_master_docs/v1.0.0/#模块目录)。课程和工程可免登录阅读、下载。
+当前正式版为 **CNS Master 1.1.0**。从[学习路径](https://oran9eli.github.io/cns_master_docs/v1.1.0/learn/)可以打开 12 门基础课、录制信号定位和 5 门进阶课。39 个模块的参数与接线说明集中在[模块手册](https://oran9eli.github.io/cns_master_docs/v1.1.0/#模块目录)。课程和工程可免登录阅读、下载。打开内置示例后，请按实验说明插入观察器并选择变量。
 
 安装包由产品交付渠道单独提供，对应版本源码和构建说明向软件接收者提供。本仓库承载生成后的公开文档与示例；产品开发仓库独立管理。
 

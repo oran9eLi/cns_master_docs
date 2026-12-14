@@ -1,0 +1,318 @@
+{
+  "formatVersion": 12,
+  "projectId": "c377ed88-c953-5cf7-ba67-2c26105b1ffd",
+  "graph": {
+    "nodes": [
+      {
+        "id": "symbols",
+        "moduleType": "random_symbols",
+        "moduleVersion": 4,
+        "parameters": {
+          "constellation": "qpsk",
+          "dimensionality": 1,
+          "maximum": 4,
+          "minimum": 0,
+          "normalization": "none",
+          "points_imag": [
+            -0.7071067811865475,
+            0.7071067811865475,
+            -0.7071067811865475,
+            0.7071067811865475
+          ],
+          "points_real": [
+            -0.7071067811865475,
+            -0.7071067811865475,
+            0.7071067811865475,
+            0.7071067811865475
+          ],
+          "sample_rate_hz": 1024,
+          "seed": 7,
+          "seed_mode": "fixed"
+        },
+        "number": 1,
+        "x": 0,
+        "y": 170
+      },
+      {
+        "id": "mapper",
+        "moduleType": "symbol_mapper",
+        "moduleVersion": 6,
+        "parameters": {
+          "constellation": "qpsk",
+          "dimensionality": 1,
+          "normalization": "none",
+          "points_imag": [
+            -0.7071067811865475,
+            0.7071067811865475,
+            -0.7071067811865475,
+            0.7071067811865475
+          ],
+          "points_real": [
+            -0.7071067811865475,
+            -0.7071067811865475,
+            0.7071067811865475,
+            0.7071067811865475
+          ]
+        },
+        "number": 1,
+        "x": 260,
+        "y": 170
+      },
+      {
+        "id": "direct",
+        "moduleType": "symbol_slicer",
+        "moduleVersion": 4,
+        "parameters": {
+          "constellation": "qpsk",
+          "dimensionality": 1,
+          "normalization": "none",
+          "points_imag": [
+            -0.7071067811865475,
+            0.7071067811865475,
+            -0.7071067811865475,
+            0.7071067811865475
+          ],
+          "points_real": [
+            -0.7071067811865475,
+            -0.7071067811865475,
+            0.7071067811865475,
+            0.7071067811865475
+          ]
+        },
+        "number": 1,
+        "x": 520,
+        "y": 0
+      },
+      {
+        "id": "gain",
+        "moduleType": "complex_gain",
+        "moduleVersion": 5,
+        "parameters": {
+          "gain_imag": 1,
+          "gain_real": 0,
+          "vlen": 1
+        },
+        "number": 1,
+        "x": 520,
+        "y": 230
+      },
+      {
+        "id": "decision",
+        "moduleType": "symbol_slicer",
+        "moduleVersion": 4,
+        "parameters": {
+          "constellation": "qpsk",
+          "dimensionality": 1,
+          "normalization": "none",
+          "points_imag": [
+            -0.7071067811865475,
+            0.7071067811865475,
+            -0.7071067811865475,
+            0.7071067811865475
+          ],
+          "points_real": [
+            -0.7071067811865475,
+            -0.7071067811865475,
+            0.7071067811865475,
+            0.7071067811865475
+          ]
+        },
+        "number": 2,
+        "x": 780,
+        "y": 100
+      },
+      {
+        "id": "correct",
+        "moduleType": "complex_gain",
+        "moduleVersion": 5,
+        "parameters": {
+          "gain_imag": -1,
+          "gain_real": 0,
+          "vlen": 1
+        },
+        "number": 2,
+        "x": 780,
+        "y": 330
+      },
+      {
+        "id": "recovered",
+        "moduleType": "symbol_slicer",
+        "moduleVersion": 4,
+        "parameters": {
+          "constellation": "qpsk",
+          "dimensionality": 1,
+          "normalization": "none",
+          "points_imag": [
+            -0.7071067811865475,
+            0.7071067811865475,
+            -0.7071067811865475,
+            0.7071067811865475
+          ],
+          "points_real": [
+            -0.7071067811865475,
+            -0.7071067811865475,
+            0.7071067811865475,
+            0.7071067811865475
+          ]
+        },
+        "number": 3,
+        "x": 1040,
+        "y": 330
+      }
+    ],
+    "connections": [
+      {
+        "id": "edge-1",
+        "fromNode": "symbols",
+        "fromPort": "out",
+        "toNode": "mapper",
+        "toPort": "in"
+      },
+      {
+        "id": "edge-2",
+        "fromNode": "mapper",
+        "fromPort": "out",
+        "toNode": "direct",
+        "toPort": "in"
+      },
+      {
+        "id": "edge-3",
+        "fromNode": "mapper",
+        "fromPort": "out",
+        "toNode": "gain",
+        "toPort": "in"
+      },
+      {
+        "id": "edge-4",
+        "fromNode": "gain",
+        "fromPort": "out",
+        "toNode": "decision",
+        "toPort": "in"
+      },
+      {
+        "id": "edge-5",
+        "fromNode": "gain",
+        "fromPort": "out",
+        "toNode": "correct",
+        "toPort": "in"
+      },
+      {
+        "id": "edge-6",
+        "fromNode": "correct",
+        "fromPort": "out",
+        "toNode": "recovered",
+        "toPort": "in"
+      }
+    ]
+  },
+  "analysis": {
+    "tools": [
+      {
+        "persistentId": "823e3e40-ca57-5acf-9956-bb618fe35090",
+        "kind": "observer",
+        "number": 1,
+        "mode": "overlay",
+        "captures": [
+          {
+            "variableId": "project/c377ed88-c953-5cf7-ba67-2c26105b1ffd/node/symbols/out",
+            "colorIndex": 0
+          },
+          {
+            "variableId": "project/c377ed88-c953-5cf7-ba67-2c26105b1ffd/node/direct/out",
+            "colorIndex": 1
+          },
+          {
+            "variableId": "project/c377ed88-c953-5cf7-ba67-2c26105b1ffd/node/decision/out",
+            "colorIndex": 2
+          },
+          {
+            "variableId": "project/c377ed88-c953-5cf7-ba67-2c26105b1ffd/node/recovered/out",
+            "colorIndex": 3
+          }
+        ],
+        "maxPoints": 2048,
+        "refreshHz": 10,
+        "visible": true,
+        "windowLayout": {
+          "x": 60,
+          "y": 60,
+          "width": 840,
+          "height": 600,
+          "tab": 0
+        }
+      },
+      {
+        "persistentId": "1d054927-28cd-5ba5-af41-722a62f7d6f5",
+        "kind": "observer",
+        "number": 2,
+        "mode": "constellation",
+        "captures": [
+          {
+            "variableId": "project/c377ed88-c953-5cf7-ba67-2c26105b1ffd/node/mapper/out",
+            "colorIndex": 0
+          }
+        ],
+        "maxPoints": 2048,
+        "refreshHz": 10,
+        "visible": true,
+        "windowLayout": {
+          "x": 105,
+          "y": 105,
+          "width": 840,
+          "height": 600,
+          "tab": 0
+        }
+      },
+      {
+        "persistentId": "f431010c-586e-5238-92c8-41bd6dcb6da4",
+        "kind": "observer",
+        "number": 3,
+        "mode": "constellation",
+        "captures": [
+          {
+            "variableId": "project/c377ed88-c953-5cf7-ba67-2c26105b1ffd/node/gain/out",
+            "colorIndex": 0
+          }
+        ],
+        "maxPoints": 2048,
+        "refreshHz": 10,
+        "visible": true,
+        "windowLayout": {
+          "x": 150,
+          "y": 150,
+          "width": 840,
+          "height": 600,
+          "tab": 0
+        }
+      },
+      {
+        "persistentId": "efad4d49-bf0e-5ec5-beaa-1ddf97eb855a",
+        "kind": "observer",
+        "number": 4,
+        "mode": "constellation",
+        "captures": [
+          {
+            "variableId": "project/c377ed88-c953-5cf7-ba67-2c26105b1ffd/node/correct/out",
+            "colorIndex": 0
+          }
+        ],
+        "maxPoints": 2048,
+        "refreshHz": 10,
+        "visible": true,
+        "windowLayout": {
+          "x": 195,
+          "y": 195,
+          "width": 840,
+          "height": 600,
+          "tab": 0
+        }
+      }
+    ]
+  },
+  "lastRun": null,
+  "spectrum": {
+    "fft_length": 1024,
+    "overlap_percent": 0,
+    "window": "hann_periodic"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "formatVersion": 12,
+  "projectId": "31842a25-9ecb-5145-b37c-2817dd3eb139",
+  "graph": {
+    "nodes": [
+      {
+        "id": "messageA",
+        "moduleType": "signal_source",
+        "moduleVersion": 6,
+        "parameters": {
+          "amplitude": 1,
+          "frequency_hz": 32,
+          "offset": 0,
+          "phase_rad": 0,
+          "sample_rate_hz": 8192,
+          "waveform": "sine"
+        },
+        "number": 1,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "carrierA",
+        "moduleType": "signal_source",
+        "moduleVersion": 6,
+        "parameters": {
+          "amplitude": 1,
+          "frequency_hz": 1024,
+          "offset": 0,
+          "phase_rad": 0,
+          "sample_rate_hz": 8192,
+          "waveform": "cosine"
+        },
+        "number": 2,
+        "x": 0,
+        "y": 160
+      },
+      {
+        "id": "carrierB",
+        "moduleType": "signal_source",
+        "moduleVersion": 6,
+        "parameters": {
+          "amplitude": 1,
+          "frequency_hz": 2048,
+          "offset": 0,
+          "phase_rad": 0,
+          "sample_rate_hz": 8192,
+          "waveform": "cosine"
+        },
+        "number": 3,
+        "x": 0,
+        "y": 380
+      },
+      {
+        "id": "messageB",
+        "moduleType": "signal_source",
+        "moduleVersion": 6,
+        "parameters": {
+          "amplitude": 1,
+          "frequency_hz": 64,
+          "offset": 0,
+          "phase_rad": 0,
+          "sample_rate_hz": 8192,
+          "waveform": "sine"
+        },
+        "number": 4,
+        "x": 0,
+        "y": 540
+      },
+      {
+        "id": "txA",
+        "moduleType": "multiply",
+        "moduleVersion": 5,
+        "parameters": {
+          "element_type": "numeric_f64",
+          "num_inputs": 2,
+          "vlen": 1
+        },
+        "number": 1,
+        "x": 260,
+        "y": 65
+      },
+      {
+        "id": "txB",
+        "moduleType": "multiply",
+        "moduleVersion": 5,
+        "parameters": {
+          "element_type": "numeric_f64",
+          "num_inputs": 2,
+          "vlen": 1
+        },
+        "number": 2,
+        "x": 260,
+        "y": 460
+      },
+      {
+        "id": "mux",
+        "moduleType": "add",
+        "moduleVersion": 5,
+        "parameters": {
+          "element_type": "numeric_f64",
+          "num_inputs": 2,
+          "vlen": 1
+        },
+        "number": 1,
+        "x": 520,
+        "y": 250
+      },
+      {
+        "id": "rxA",
+        "moduleType": "multiply",
+        "moduleVersion": 5,
+        "parameters": {
+          "element_type": "numeric_f64",
+          "num_inputs": 2,
+          "vlen": 1
+        },
+        "number": 3,
+        "x": 780,
+        "y": 65
+      },
+      {
+        "id": "rxB",
+        "moduleType": "multiply",
+        "moduleVersion": 5,
+        "parameters": {
+          "element_type": "numeric_f64",
+          "num_inputs": 2,
+          "vlen": 1
+        },
+        "number": 4,
+        "x": 780,
+        "y": 460
+      },
+      {
+        "id": "audioA",
+        "moduleType": "low_pass",
+        "moduleVersion": 4,
+        "parameters": {
+          "cutoff_hz": 160,
+          "decimation": 1,
+          "gain": 1,
+          "interpolation": 1,
+          "sample_rate_hz": 8192,
+          "transition_hz": 96,
+          "window": "hamming",
+          "window_param": 6.76
+        },
+        "number": 1,
+        "x": 1040,
+        "y": 65
+      },
+      {
+        "id": "audioB",
+        "moduleType": "low_pass",
+        "moduleVersion": 4,
+        "parameters": {
+          "cutoff_hz": 160,
+          "decimation": 1,
+          "gain": 1,
+          "interpolation": 1,
+          "sample_rate_hz": 8192,
+          "transition_hz": 96,
+          "window": "hamming",
+          "window_param": 6.76
+        },
+        "number": 2,
+        "x": 1040,
+        "y": 460
+      }
+    ],
+    "connections": [
+      {
+        "id": "edge-1",
+        "fromNode": "messageA",
+        "fromPort": "out",
+        "toNode": "txA",
+        "toPort": "in1"
+      },
+      {
+        "id": "edge-2",
+        "fromNode": "carrierA",
+        "fromPort": "out",
+        "toNode": "txA",
+        "toPort": "in2"
+      },
+      {
+        "id": "edge-3",
+        "fromNode": "messageB",
+        "fromPort": "out",
+        "toNode": "txB",
+        "toPort": "in1"
+      },
+      {
+        "id": "edge-4",
+        "fromNode": "carrierB",
+        "fromPort": "out",
+        "toNode": "txB",
+        "toPort": "in2"
+      },
+      {
+        "id": "edge-5",
+        "fromNode": "txA",
+        "fromPort": "out",
+        "toNode": "mux",
+        "toPort": "in1"
+      },
+      {
+        "id": "edge-6",
+        "fromNode": "txB",
+        "fromPort": "out",
+        "toNode": "mux",
+        "toPort": "in2"
+      },
+      {
+        "id": "edge-7",
+        "fromNode": "mux",
+        "fromPort": "out",
+        "toNode": "rxA",
+        "toPort": "in1"
+      },
+      {
+        "id": "edge-8",
+        "fromNode": "carrierA",
+        "fromPort": "out",
+        "toNode": "rxA",
+        "toPort": "in2"
+      },
+      {
+        "id": "edge-9",
+        "fromNode": "mux",
+        "fromPort": "out",
+        "toNode": "rxB",
+        "toPort": "in1"
+      },
+      {
+        "id": "edge-10",
+        "fromNode": "carrierB",
+        "fromPort": "out",
+        "toNode": "rxB",
+        "toPort": "in2"
+      },
+      {
+        "id": "edge-11",
+        "fromNode": "rxA",
+        "fromPort": "out",
+        "toNode": "audioA",
+        "toPort": "in"
+      },
+      {
+        "id": "edge-12",
+        "fromNode": "rxB",
+        "fromPort": "out",
+        "toNode": "audioB",
+        "toPort": "in"
+      }
+    ]
+  },
+  "analysis": {
+    "tools": [
+      {
+        "persistentId": "2532de82-0ef5-584a-87eb-39f1fbfee010",
+        "kind": "observer",
+        "number": 1,
+        "mode": "overlay",
+        "captures": [
+          {
+            "variableId": "project/31842a25-9ecb-5145-b37c-2817dd3eb139/node/mux/out/spectrum",
+            "colorIndex": 0
+          }
+        ],
+        "maxPoints": 2048,
+        "refreshHz": 10,
+        "visible": true,
+        "windowLayout": {
+          "x": 60,
+          "y": 60,
+          "width": 840,
+          "height": 600,
+          "tab": 0
+        }
+      },
+      {
+        "persistentId": "230c4daf-3cf0-5fcb-93ab-e860fd3ae936",
+        "kind": "observer",
+        "number": 2,
+        "mode": "overlay",
+        "captures": [
+          {
+            "variableId": "project/31842a25-9ecb-5145-b37c-2817dd3eb139/node/audioA/out/spectrum",
+            "colorIndex": 0
+          },
+          {
+            "variableId": "project/31842a25-9ecb-5145-b37c-2817dd3eb139/node/audioB/out/spectrum",
+            "colorIndex": 1
+          }
+        ],
+        "maxPoints": 2048,
+        "refreshHz": 10,
+        "visible": true,
+        "windowLayout": {
+          "x": 105,
+          "y": 105,
+          "width": 840,
+          "height": 600,
+          "tab": 0
+        }
+      },
+      {
+        "persistentId": "9675032c-340c-582b-90b8-aa18c769fbff",
+        "kind": "observer",
+        "number": 3,
+        "mode": "overlay",
+        "captures": [
+          {
+            "variableId": "project/31842a25-9ecb-5145-b37c-2817dd3eb139/node/messageA/out",
+            "colorIndex": 0
+          },
+          {
+            "variableId": "project/31842a25-9ecb-5145-b37c-2817dd3eb139/node/audioA/out",
+            "colorIndex": 1
+          }
+        ],
+        "maxPoints": 2048,
+        "refreshHz": 10,
+        "visible": true,
+        "windowLayout": {
+          "x": 150,
+          "y": 150,
+          "width": 840,
+          "height": 600,
+          "tab": 0
+        }
+      }
+    ]
+  },
+  "lastRun": null,
+  "spectrum": {
+    "fft_length": 1024,
+    "overlap_percent": 0,
+    "window": "hann_periodic"
+  }
+}
